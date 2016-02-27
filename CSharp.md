@@ -3,9 +3,9 @@
 #Installation and Set up
 
 You'll need to clone from github: 
-  git clone https://github.com/osPlanning/omx.git
-  git checkout dev
-  cd omx
+* git clone https://github.com/osPlanning/omx.git
+* git checkout dev
+* cd omx
 
 #Development Environment
 
