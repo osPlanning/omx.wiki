@@ -54,7 +54,7 @@ Zip matrix (or [ZMX](https://github.com/bstabler/ZMX)) is a file format develope
 * Tensor groups may be specified, which allow sets of tensors to be logically grouped with names.
 * Each element in the zip tensor can have any amount of metadata associated with it, in the form of (String) key->value pairs.
 
-Vendor Binary Formats
+# Vendor Binary Formats
 The major transportation modeling software packages have their own vendor specific binary formats as well.
 There are four major transportation modeling vendors and each has a binary matrix format (or multiple ones).  All of the vendor tools can read/write simple text format matrices.
 
