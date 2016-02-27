@@ -15,22 +15,17 @@ Prerequisites: You'll need Python 2.6+, PyTables, and NumPy.  On Windows the eas
 `  import omx,numpy
 
    # Create some data
+   ones = numpy.ones((100,100))
+   twos = 2.0*ones
 
-ones = numpy.ones((100,100))
-twos = 2.0*ones
+   # Create an OMX file (will overwrite existing file!)
+   myfile = omx.openFile('myfile.omx','w')   # use 'a' to append/edit an existing file
 
-
-# Create an OMX file (will overwrite existing file!)
-
-myfile = omx.openFile('myfile.omx','w')   # use 'a' to append/edit an existing file
-
-
-# Write to the file.
-
-myfile['m1'] = ones
-myfile['m2'] = twos
-myfile['m3'] = ones + twos           # numpy array math is fast
-myfile.close()
+   # Write to the file.
+   myfile['m1'] = ones
+   myfile['m2'] = twos
+   myfile['m3'] = ones + twos           # numpy array math is fast
+   myfile.close()
 
 
 # Open an OMX file for reading only
