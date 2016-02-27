@@ -3,7 +3,7 @@
 About
 * [[Specification]]
 * Background
-**  [[Case Studies]]
+*  [[Case Studies]]
 * [[Team]]
 
 APIs
