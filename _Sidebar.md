@@ -14,7 +14,7 @@ Commercial Packages
 * [[EMME]]
 * [[VISUM]]
 * [[TransCAD]]
-* [Cube]]
+* [[Cube]]
 
 Utilities
 * [[OMX Viewer]]
