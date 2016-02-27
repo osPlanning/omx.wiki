@@ -28,6 +28,5 @@ Background
 * [[Data Structure 0.2]]
 * [[Existing Solutions]]
 * [[Open matrix requirements]]
-* [[Overview of the Specification]]
 * [[Use Cases]]
 * [[What's A Matrix?]]
