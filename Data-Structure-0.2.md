@@ -26,7 +26,7 @@ The OMX data structure is a catalog of required and optional information that mu
 
 Here is a proposed Data Structure:
 
-    Overall Matrix Metadata (key/value pairs)
+# Overall Matrix Metadata (key/value pairs)
         Data Storage Format (StorageFormat); optional label; if not provided, the matrix storage is presumed to be the “default” (HDF5?); could also indicate the compression scheme (if that cannot be determined by inspection)
             Note that the storage format should be discoverable by direct inspection without software. For example:
                 stored as a "magic number" in the first bytes of the storage medium that can be inspected by opening the medium and reading the first few bytes as is done, for example, with file magic numbers by the Unix/Linux file(1) command) – unlike other metadata, a “magic number” need not be a key/value pair
@@ -55,15 +55,16 @@ Here is a proposed Data Structure:
             The overall OMX file
             Individual dimensions (but NOT to the 2D blocks -- the descriptive metadata for those is constructed by assembling labels or metadata from the higher dimensions)
 
-    Indexed Data Structure
-        The matrix logically consists of cell locations identified by specifying an index value for each of the dimensions
-        Index values for a dimension D must be in the range 1:DimD.Length, where DimD is the Dimension Descriptor and Length is the length element of that descriptor
-        "Slices" of the matrix can be retrieved by specifying a vector of indices in one or more dimensions (e.g. to retrieve a set of columns from a row, specify a vector consisting of a subset of [1,2,3,…,Dim2.Length] as the column index), where each element of the vector is in the range 1:DimD.Length
-        The Data Storage Format determines how those indexes map to physical locations within the stored block of matrix data
-        Each individual language API determines how the data structure is mapped to efficient language-specific data structures (and there may be different APIs developed for the same language to favor different types of processing), and other performance-related issues such as whether the entire matrix is read into memory or whether smaller matrix slices can be loaded
-    Recommended API operations
-        Open/Close a matrix in a storage format
-        Create and populate a matrix in a storage format based on required metadata (matrix may be blank, all “nulls” or “zeroes”; or initial values can be supplied from language-specific data structures)
-        Read structural metadata (dimensions, dimension descriptors, data type)
-        Read/Write/Update optional matrix metadata, or dimension descriptor metadata
-        Read/Write/Update indexed matrix cells or slices with values in a language-specific data structure
+# Indexed Data Structure
+* The matrix logically consists of cell locations identified by specifying an index value for each of the dimensions
+* Index values for a dimension D must be in the range 1:DimD.Length, where DimD is the Dimension Descriptor and Length is the length element of that descriptor
+* "Slices" of the matrix can be retrieved by specifying a vector of indices in one or more dimensions (e.g. to retrieve a set of columns from a row, specify a vector consisting of a subset of [1,2,3,…,Dim2.Length] as the column index), where each element of the vector is in the range 1:DimD.Length
+* The Data Storage Format determines how those indexes map to physical locations within the stored block of matrix data
+*  Each individual language API determines how the data structure is mapped to efficient language-specific data structures (and there may be different APIs developed for the same language to favor different types of processing), and other performance-related issues such as whether the entire matrix is read into memory or whether smaller matrix slices can be loaded
+
+# Recommended API operations
+* Open/Close a matrix in a storage format
+* Create and populate a matrix in a storage format based on required metadata (matrix may be blank, all “nulls” or “zeroes”; or initial values can be supplied from language-specific data structures)
+*  Read structural metadata (dimensions, dimension descriptors, data type)
+* Read/Write/Update optional matrix metadata, or dimension descriptor metadata
+* Read/Write/Update indexed matrix cells or slices with values in a language-specific data structure
