@@ -15,15 +15,18 @@ Prerequisites: You'll need Python 2.6+, PyTables, and NumPy.  On Windows the eas
 `import omx,numpy
 
 # Create some data
+
 ones = numpy.ones((100,100))
 twos = 2.0*ones
 
 
 # Create an OMX file (will overwrite existing file!)
+
 myfile = omx.openFile('myfile.omx','w')   # use 'a' to append/edit an existing file
 
 
 # Write to the file.
+
 myfile['m1'] = ones
 myfile['m2'] = twos
 myfile['m3'] = ones + twos           # numpy array math is fast
@@ -31,6 +34,7 @@ myfile.close()
 
 
 # Open an OMX file for reading only
+
 myfile = omx.openFile('myfile.omx')
 
 print myfile.shape()                 # (100,100)
@@ -39,7 +43,8 @@ myfile.listMatrices()                # ['m1','m2',',m3']
 
 
 # Work with data. Pass a string to select matrix by name:
-# -------------------------------------------------------
+
+
 m1 = myfile['m1']
 m2 = myfile['m2']
 m3 = myfile['m3']
@@ -54,7 +59,8 @@ first_row[:] = 0.5 * first_row[:]
 my_very_special_zone_value = m2[10][25]
 
 
-# FANCY: Use attributes to find matrices
+
+# Use attributes to find matrices
 # --------------------------------------
 myfile.close()                           # was opened read-only, so let's reopen.
 myfile = omx.openFile('myfile.omx','a')  # append mode: read/write existing file
@@ -79,7 +85,7 @@ all_am_trn_trips = myfile[ ('mode':'trn','timeperiod':'am') ]   # [m3]
 print numpy.sum(all_am_trips)
 
 
-# SUPER FANCY: Create a mapping to use TAZ numbers instead of matrix offsets
+# Create a mapping to use TAZ numbers instead of matrix offsets
 # --------------------------------------------------------------------------
 # (any mapping would work, such as a mapping with large gaps between zone
 #  numbers. For this simple case we'll just assume TAZ numbers are 1-100.)
@@ -96,11 +102,9 @@ m3 = myfile['m3']
 print m3[tazs[100]][tazs[100]]      # 3.0  (taz (100,100) is cell [99][99])
 
 myfile.close()
+`
 
-
-
-
-Python API Reference
+# Python API Reference
 The Python OMX API borrows heavily from PyTables. An OMX file extends the equivalent PyTables File object, so anything you can do in PyTables you can do with OMX as well.  This API also attempts to be even more Pythonic, including dictionary-style lookup of matrix names.
 
 Global Properties and Functions
