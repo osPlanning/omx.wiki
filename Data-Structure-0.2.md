@@ -22,23 +22,16 @@ Each lookup vector may have arbitrary amounts of additional cruft metadata attac
 
 # Data Structure of the Future
 
-The OMX data structure is a catalog of required and optional information that must appear in a well-formed matrix.
-
-Here is a proposed Data Structure:
+The OMX data structure is a catalog of required and optional information that must appear in a well-formed matrix.  Here is a proposed Data Structure:
 
 # Overall Matrix Metadata (key/value pairs)
-        Data Storage Format (StorageFormat); optional label; if not provided, the matrix storage is presumed to be the “default” (HDF5?); could also indicate the compression scheme (if that cannot be determined by inspection)
-            Note that the storage format should be discoverable by direct inspection without software. For example:
-                stored as a "magic number" in the first bytes of the storage medium that can be inspected by opening the medium and reading the first few bytes as is done, for example, with file magic numbers by the Unix/Linux file(1) command) – unlike other metadata, a “magic number” need not be a key/value pair
-                Determined from file extension
-                Attempt to open with a particular data storage library (HDF5, NetCDF)
-            Also note that if a format (HDF5?) has its own magic number identifier that can serve to identify the data format, an OMX-compliant implementation will open the storage format and then seek the OMX version identifier in its standard metadata location according to the specification for that storage format
-            The key requirement here is that you can figure out the storage format without having to make assumptions or use any particular specialized software to do so
-        Version Identifier (Version); required label (specifies OMX version against which this matrix is encoded)
-            Ideally, the version can also be ascertained by direct inspection
-        Data Type; required label (per OMX version description of supported types, to be documented elsewhere - e.g. float, int).  All cells in the OMX have this data type
-        Number of Dimensions (NDim); optional integer (default: 2; NDim >= 2)
-        Dimension descriptions for any dimension (assuming 0-based indexing and using Python-like range notation -- exact indexing scheme is an implementation detail of either an API or Storage Format):
+* Data Storage Format (StorageFormat); optional label; if not provided, the matrix storage is presumed to be the “default” (HDF5?); could also indicate the compression scheme (if that cannot be determined by inspection). Note that the storage format should be discoverable by direct inspection without software. For example: stored as a "magic number" in the first bytes of the storage medium that can be inspected by opening the medium and reading the first few bytes as is done, for example, with file magic numbers by the Unix/Linux file(1) command) – unlike other metadata, a “magic number” need not be a key/value pair. Determined from file extension. Attempt to open with a particular data storage library (HDF5, NetCDF)
+* Also note that if a format (HDF5?) has its own magic number identifier that can serve to identify the data format, an OMX-compliant implementation will open the storage format and then seek the OMX version identifier in its standard metadata location according to the specification for that storage format
+* The key requirement here is that you can figure out the storage format without having to make assumptions or use any particular specialized software to do so
+* Version Identifier (Version); required label (specifies OMX version against which this matrix is encoded). Ideally, the version can also be ascertained by direct inspection
+* Data Type; required label (per OMX version description of supported types, to be documented elsewhere - e.g. float, int).  All cells in the OMX have this data type
+* Number of Dimensions (NDim); optional integer (default: 2; NDim >= 2)
+* Dimension descriptions for any dimension (assuming 0-based indexing and using Python-like range notation -- exact indexing scheme is an implementation detail of either an API or Storage Format):
             Each dimension is defined as a physical range (0:M), where M is the dimension length
                 The dimension length is the absolute minimum information required to specify a dimension
             Each dimension has an optional label (e.g. "Census Geography")
@@ -49,11 +42,8 @@ Here is a proposed Data Structure:
                     If labels are to be provided for the physical matrix index, the user will need to specify an explicit mapping to which to attach the labels
                 Each mapping can have an optional labeling scheme (which associates an arbitrary unique label one-to-one with an index in the corresponding mapping range 0:T, so you can take discontinuous TAZ labels and pack them into a continuous integral dimension)
             An index on a dimension must specify a mapping (default: physical mapping) and select a location in the mapping either by integer index or (if available) by label
-        If a single dimension description is provided for the OMX, then it is implicitly used for both of the required two dimensions when defining a matrix.
-            Thus, matrix dimensions can be fully specified with a single integer
-        The user can attach arbitrary key:value pairs containing descriptive metadata (using intuitive keys like "name" or "scenario year") to either of these:
-            The overall OMX file
-            Individual dimensions (but NOT to the 2D blocks -- the descriptive metadata for those is constructed by assembling labels or metadata from the higher dimensions)
+* If a single dimension description is provided for the OMX, then it is implicitly used for both of the required two dimensions when defining a matrix. Thus, matrix dimensions can be fully specified with a single integer
+* The user can attach arbitrary key:value pairs containing descriptive metadata (using intuitive keys like "name" or "scenario year") to either of these: 1) The overall OMX file and 2) Individual dimensions (but NOT to the 2D blocks -- the descriptive metadata for those is constructed by assembling labels or metadata from the higher dimensions)
 
 # Indexed Data Structure
 * The matrix logically consists of cell locations identified by specifying an index value for each of the dimensions
