@@ -1,0 +1,1 @@
+Native support for OMX is in version 7.  This includes GISDK read and write as well.  
