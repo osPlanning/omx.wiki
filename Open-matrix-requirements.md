@@ -12,22 +12,10 @@ Here is a tentative list of more specific requirements for the open matrix data 
 * Data Types - At least real (double/float) and integer data formats should be available; Structured data of any type is a requested enhancement, but not a core requirement; All cells must have the same data type
 
 # Programmatic Access
-* The data format should cleanly separate (decouple) the storage format, the data structure and the API
-            The data structure explains the logical content of the data
-            The data storage format shows how that content is represented in a block of storage
-            An API for a supported language describes how to manipulate a block of storage in the idiom of that language
+* The data format should cleanly separate (decouple) the storage format, the data structure and the API; The data structure explains the logical content of the data; The data storage format shows how that content is represented in a block of storage; An API for a supported language describes how to manipulate a block of storage in the idiom of that language
 * The storage format(s) should be described clearly and illustrated through working free code examples that can be integrated in applications intending to manipulate data stored in this format
-* The data structure should be expressed as an object model
-            The object model is described abstractly and illustrated through implementations of APIs in popular programming and scripting languages
-* Each language API should include essential operations on the format expressed in the idiom of that language
-            Creating and populating a matrix (or table) from suitable language-specific data structures
-            Deleting a matrix (or table)
-            Efficient Data access (read/write) by index
-                Entire matrix
-                One table in the matrix (N-dimensional variant)
-                One Row or column
-                Single cell value
-            Manipulating matrix, table or dimension metadata
+* The data structure should be expressed as an object model; The object model is described abstractly and illustrated through implementations of APIs in popular programming and scripting languages
+* Each language API should include essential operations on the format expressed in the idiom of that language; Creating and populating a matrix (or table) from suitable language-specific data structures; Deleting a matrix (or table); Efficient Data access (read/write) by index; Entire matrix; One table in the matrix (N-dimensional variant); One Row or column; Single cell value; Manipulating matrix, table or dimension metadata
 
 # Format Evolution
 * Each iteration of the format should include its own version identification so persons receiving a data set in this format can retrieve an appropriate specification (and ideally the supporting code and applications) and recognize from the data itself when it is necessary to do so
