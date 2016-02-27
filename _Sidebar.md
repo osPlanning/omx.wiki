@@ -11,6 +11,7 @@ APIs
 * [[R]]
 * [[Java]]
 * [[Ruby]]
+* [[C++]]
 
 Commercial Packages
 * [[EMME]]
