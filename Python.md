@@ -49,7 +49,6 @@ Prerequisites: You'll need Python 2.6+, PyTables, and NumPy.  On Windows the eas
    my_very_special_zone_value = m2[10][25]
 
    # Use attributes to find matrices
-   # --------------------------------------
    myfile.close()                           # was opened read-only, so let's reopen.
    myfile = omx.openFile('myfile.omx','a')  # append mode: read/write existing file
    
@@ -70,7 +69,6 @@ Prerequisites: You'll need Python 2.6+, PyTables, and NumPy.  On Windows the eas
    print numpy.sum(all_am_trips)
 
    # Create a mapping to use TAZ numbers instead of matrix offsets
-   # --------------------------------------------------------------------------
    # (any mapping would work, such as a mapping with large gaps between zone
    #  numbers. For this simple case we'll just assume TAZ numbers are 1-100.)
 
@@ -87,8 +85,9 @@ Prerequisites: You'll need Python 2.6+, PyTables, and NumPy.  On Windows the eas
    
    myfile.close()
 `
+# API
 
-# Global Properties and Functions
+### Global Properties and Functions
 
 omx.__version__
 
