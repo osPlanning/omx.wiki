@@ -3,7 +3,6 @@
 About
 * [[Specification]]
 * [[Team]]
-* [[News]]
 
 APIs
 * [[CSharp]]
