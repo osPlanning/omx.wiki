@@ -56,7 +56,9 @@ Prerequisites: You'll need Python 2.6+, PyTables, and NumPy.  On Windows the eas
    # Use attributes to find matrices
 
    myfile.close()                           # was opened read-only, so let's reopen.
+
    myfile = omx.openFile('myfile.omx','a')  # append mode: read/write existing file
+
    
    myfile['m1'].attrs.timeperiod = 'am'
    myfile['m1'].attrs.mode = 'hwy'
