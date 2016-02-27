@@ -14,11 +14,11 @@ This command will fetch openmatrix from the PyPi repository and download/install
 
 The package name "omx" was already taken on pip for a lame xml library that no one uses. Thus our little project goes by "openmatrix" on pip instead of "omx".  This means your import statements need to change.  Any occurrence in your code of:
 
-  import omx
+  `import omx`
 
 must be changed to:
 
-  import openmatrix as omx
+  `import openmatrix as omx`
 
 # Binaries
 
