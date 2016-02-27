@@ -116,7 +116,7 @@ omx.openFile(filename, mode='r', shape=None, filters=tables.Filters(complib='zli
     @returns omx.File object
     @throws NoSuchFileError if in read mode 'r' and file doesn't exist
 
-File Objects
+### File Objects
 OMX File objects extend Pytables.File, so all Pytables functions work normally. We've also added some useful stuff to make things even easier!
 
 version()
@@ -129,7 +129,7 @@ shape()
 
     @returns Tuple defining the shape of all datasets in this file. All datasets in a single OMX file must have the same shape.
 
-Writing Data
+### Writing Data
 Writing data to an OMX file is simple: just call createMatrix() for each dataset. You must provide a name, and you must provide either an existing numpy (or python) array, or a shape and an "atom". You can optionally provide a descriptive title, a list of tags, and other implementation minutiae.
 
 You may also use python dictionary nomenclature: file['name'] = mynumpyobject will call createMatrix() for you and populate it with the specified array. 
@@ -156,7 +156,7 @@ close()
 
     Close an open OMX file
 
-Lookups and Tags
+### Lookups and Tags
 You can access matrix objects by name, using dictionary lookup e.g. myfile['hwydist'] ; or using PyTables path notation, e.g. myfile.root.hwydist. 
 
 If you create tags for your objects, you can also look up matrices by those tags. You can assign tags to any matrix using the 'tags' property attribute.  Tags are a list of strings, e.g. ['skims','am','hwy'].  To retrieve the list of matrices that matches a given set of tags, pass in a tuple of tags when using dictionary-style lookups:
@@ -177,7 +177,8 @@ listAllAttributes()
 
     @returns List of all attributes present in this file
 
-Mappings
+### Mappings
+
 A mapping allows rows and columns to be accessed using an integer value other than a zero-based offset. For instance zone numbers often start at "1" not "0", and there can be significant gaps between zone numbers; they're rarely fully sequential. An OMX file can contain multiple mappings.
 
     Use the dictionary from mapping() to translate from an key value to a matrix lookup offset; 
@@ -205,7 +206,7 @@ listMappings()
 deleteMapping(title)
     '''Delete the specified mapping.'''
 
-Matrix objects
+### Matrix objects
 
 OMX matrices extend numpy arrays. An OMX matrix object extends a Pytables/HDF5 "node" which means all HDF5 methods and properties behave normally. Generally these datasets are going to be numpy CArray objects of arbitrary shape.
 You can access a matrix object by name using:
@@ -214,17 +215,15 @@ You can access a matrix object by name using:
     or by Pytables path syntax, e.g. myfile.root.hwydist.  
 
 Once you have a matrix object, you can perform normal numpy math on it or you can access rows and columns pythonically:
-
     myfile['biketime'][0][0] = 0.60 * myfile['bikedist'][0][0]
     total_trips = numpy.sum(myfile.root.trips)
 
-Properties
+### Properties
 Every Matrix has its own dictionary of key/value pair attributes (properties) which can be accessed using the standard Pytables .attrs field.  Add as many attributes as you like; attributes can be string, ints, floats, and lists:
+* print mymatrix.attrs
+* print mymatrix.attrs.myfield
+* print mymatrix.attrs['myfield']
 
-    print mymatrix.attrs
-    print mymatrix.attrs.myfield
-    print mymatrix.attrs['myfield']
-
-Exceptions
-    LookupError
-    ShapeError`
+###Exceptions
+* LookupError
+* ShapeError`
