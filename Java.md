@@ -3,7 +3,7 @@ The [Java API](https://github.com/osPlanning/omx/tree/dev/api/java) is an interf
 # Example
 Run main method in omx.OmxFile for a simple example.  This is the code for the main method in omx.OmxFile:
 
-  `public static void main(String ... args) {
+`public static void main(String ... args) {
        
         Random r = new Random();
         String f = "example.omx";
