@@ -2,7 +2,8 @@
 
 About
 * [[Specification]]
-* [[Background]]
+* Background
+**  [[Case Studies]]
 * [[Team]]
 
 APIs
