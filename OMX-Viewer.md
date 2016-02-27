@@ -1,1 +1,1 @@
-Many of the APIs will read and write simple OMX files.  PSRC has also posted [OMX files](http://psrc.github.io/2014/omx-trip-tables/) for review.  
+Based on the HDF5 "ViTables" viewer, the OMX Viewer for Windows allows one to open and explore OMX files.  The OMX Viewer installer is [here](https://www.dropbox.com/s/3lnl8s0bzyuf2qa/OMX%20Viewer%201.0.0%20Setup.exe).  This works with 32bit and 64bit versions of Windows 7 and above.  If on Linux, your package manager already includes vitables.  Install "vitables" using your distribution's standard tools.
