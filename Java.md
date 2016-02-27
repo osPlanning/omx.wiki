@@ -1,11 +1,9 @@
-The Java API is an interface for accessing/writing data, so a separate matrix package/API would need to be used to build more extensive functionality.  See javadoc for basic functionality (/javadoc/index.html)
+The [Java API](https://github.com/osPlanning/omx/tree/dev/api/java) is an interface for accessing/writing data, so a separate matrix package/API would need to be used to build more extensive functionality.  See javadoc for basic functionality (/javadoc/index.html)
 
 # Example
-Run main method in omx.OmxFile for a simple example. 
+Run main method in omx.OmxFile for a simple example.  This is the code for the main method in omx.OmxFile:
 
-`This is the code for the main method in omx.OmxFile:
-
-  public static void main(String ... args) {
+  `public static void main(String ... args) {
        
         Random r = new Random();
         String f = "example.omx";
