@@ -11,7 +11,7 @@ The library transposes matrices when writing them to file to be in row major ord
 
 # Example Code
 
-`  #Load the rhdf5 library
+   #Load the rhdf5 library
    library( rhdf5 )
 
    #Create an OMX file to store 1000  x  1000 matrix
