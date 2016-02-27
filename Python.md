@@ -12,7 +12,7 @@ Prerequisites: You'll need Python 2.6+, PyTables, and NumPy.  On Windows the eas
 
 # Quick-Start Sample Code
 
-import omx,numpy
+`import omx,numpy
 
 # Create some data
 ones = numpy.ones((100,100))
@@ -267,4 +267,4 @@ Every Matrix has its own dictionary of key/value pair attributes (properties) wh
 Exceptions
 
 LookupError
-ShapeError
+ShapeError`
