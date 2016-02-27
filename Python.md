@@ -59,8 +59,11 @@ Prerequisites: You'll need Python 2.6+, PyTables, and NumPy.  On Windows the eas
    # Create a new numpy array, and then edit it.
 
    halves = numpy.array(m1) * 0.5
+
    first_row = m2[0]
+
    first_row[:] = 0.5 * first_row[:]
+
    my_very_special_zone_value = m2[10][25]
 
    # Use attributes to find matrices
@@ -69,13 +72,14 @@ Prerequisites: You'll need Python 2.6+, PyTables, and NumPy.  On Windows the eas
 
    myfile = omx.openFile('myfile.omx','a')  # append mode: read/write existing file
 
-   
    myfile['m1'].attrs.timeperiod = 'am'
+
    myfile['m1'].attrs.mode = 'hwy'
    
    myfile['m2'].attrs.timeperiod = 'md'
    
    myfile['m3'].attrs.timeperiod = 'am'
+
    myfile['m3'].attrs.mode = 'trn'
 
    myfile.listAllAttributes()                    # ['am','hwy','md','trn']
@@ -83,8 +87,11 @@ Prerequisites: You'll need Python 2.6+, PyTables, and NumPy.  On Windows the eas
    # Use a DICT to select matrices via attributes:
 
    all_am_trips = myfile[ ('timeperiod':'am') ]                    # [m1,m3]
+
    all_hwy_trips = myfile[ ('mode':'hwy') ]                        # [m1]
+
    all_am_trn_trips = myfile[ ('mode':'trn','timeperiod':'am') ]   # [m3]
+
    print numpy.sum(all_am_trips)
 
    # Create a mapping to use TAZ numbers instead of matrix offsets
@@ -95,6 +102,7 @@ Prerequisites: You'll need Python 2.6+, PyTables, and NumPy.  On Windows the eas
    taz_equivs = range(1,101)                  # 1-100 inclusive
    
    myfile.createMapping('taz', taz_equivs)
+
    myfile.listMappings()                 # ['taz']
 
    tazs = myfile.mapping('taz')          # Returns a dict:  {1:0, 2:1, 3:2, ..., 100:99}
