@@ -1,6 +1,8 @@
 [[Home]]
 
 About
+* [[Specification]]
+* [[Background]]
 * [[Team]]
 
 APIs
