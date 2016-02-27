@@ -32,16 +32,16 @@ The OMX data structure is a catalog of required and optional information that mu
 * Data Type; required label (per OMX version description of supported types, to be documented elsewhere - e.g. float, int).  All cells in the OMX have this data type
 * Number of Dimensions (NDim); optional integer (default: 2; NDim >= 2)
 * Dimension descriptions for any dimension (assuming 0-based indexing and using Python-like range notation -- exact indexing scheme is an implementation detail of either an API or Storage Format):
-            Each dimension is defined as a physical range (0:M), where M is the dimension length
-                The dimension length is the absolute minimum information required to specify a dimension
-            Each dimension has an optional label (e.g. "Census Geography")
-            Each dimension has one or more optional mappings
-                a mapping is a vector of range 0:T, where T is the number of locations in that mapping (1 <= T <= M), and each item in the mapping vector is an index in the range 0:M
-                Mappings are identified by a required unique (but arbitrary with respect to content) label (e.g. "County", "TAZ", "Block Group").
-                At a minimum, there is an implicit idempotent map from a set of integers 0:M to itself (the physical matrix index)
-                    If labels are to be provided for the physical matrix index, the user will need to specify an explicit mapping to which to attach the labels
-                Each mapping can have an optional labeling scheme (which associates an arbitrary unique label one-to-one with an index in the corresponding mapping range 0:T, so you can take discontinuous TAZ labels and pack them into a continuous integral dimension)
-            An index on a dimension must specify a mapping (default: physical mapping) and select a location in the mapping either by integer index or (if available) by label
+  Each dimension is defined as a physical range (0:M), where M is the dimension length
+  The dimension length is the absolute minimum information required to specify a dimension
+  Each dimension has an optional label (e.g. "Census Geography")
+  Each dimension has one or more optional mappings
+    a mapping is a vector of range 0:T, where T is the number of locations in that mapping (1 <= T <= M), and each item in the mapping vector is an index in the range 0:M
+  Mappings are identified by a required unique (but arbitrary with respect to content) label (e.g. "County", "TAZ", "Block Group").
+  At a minimum, there is an implicit idempotent map from a set of integers 0:M to itself (the physical matrix index)
+  If labels are to be provided for the physical matrix index, the user will need to specify an explicit mapping to which to attach the labels
+  Each mapping can have an optional labeling scheme (which associates an arbitrary unique label one-to-one with an index in the corresponding mapping range 0:T, so you can take discontinuous TAZ labels and pack them into a continuous integral dimension)
+  An index on a dimension must specify a mapping (default: physical mapping) and select a location in the mapping either by integer index or (if available) by label
 * If a single dimension description is provided for the OMX, then it is implicitly used for both of the required two dimensions when defining a matrix. Thus, matrix dimensions can be fully specified with a single integer
 * The user can attach arbitrary key:value pairs containing descriptive metadata (using intuitive keys like "name" or "scenario year") to either of these: 1) The overall OMX file and 2) Individual dimensions (but NOT to the 2D blocks -- the descriptive metadata for those is constructed by assembling labels or metadata from the higher dimensions)
 
