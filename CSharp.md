@@ -84,5 +84,3 @@ The following methods are available for use with an OMXMatrix.
 * GetInt16MatrixWithMap(int[] mapping, int offsetsize)
 * FillFloatMatrix(float[,] memMatrix)
 * CreateMatrixIfNoneExists(H5GroupId groupId, string matrixName, long[] shape, H5DataTypeId matrixTypeId, H5DataSpaceId matrixSpaceId)
-
-To Do: FillFloatMatrix needs to be switched to fill double matrix because HDF5 doesn't seem to like floats very much.
