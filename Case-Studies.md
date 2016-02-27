@@ -20,7 +20,7 @@ I think I'll stop there with the problem description, rather going into how we'v
  
 # Reading and Writing Matrices with EMME
 
-In EMME 2 and 3, matrix data I/O was done directly at the binary level.  With EMME 4, matrix data I/O is via the new Modeller Python API since the binary format of the EMME database may be revised without notice.  For one of our activity-based model development projects, we (Parsons Brinckerhoff) needed to pass hundreds of large matrices from EMME 4 to our Java-based software.  We implemented a simple Python module to get EMME EMX matrices from the database and write the matrices in an open format called ZMX.  We also also implemented the reverse - read from ZMX back into the EMME database. 
+In EMME 2 and 3, matrix data I/O was done directly at the binary level.  With EMME 4, matrix data I/O is via the new Modeller Python API since the binary format of the EMME database may be revised without notice.  For one of our activity-based model development projects, we (Parsons Brinckerhoff) needed to pass hundreds of large matrices from EMME 4 to our Java-based software.  We implemented a simple Python module to get EMME EMX matrices from the database and write the matrices in an open format called ZMX.  We also also implemented the reverse - read from ZMX back into the EMME database. The ZMX readers and writers are [here](https://github.com/bstabler/ZMX).
  
 We decided against using the new EMME binary matrix format since our Java-based software could already read ZMX files. 
  
