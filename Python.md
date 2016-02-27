@@ -19,6 +19,7 @@ Prerequisites: You'll need Python 2.6+, PyTables, and NumPy.  On Windows the eas
    # Create some data
 
    ones = numpy.ones((100,100))
+
    twos = 2.0*ones
 
    # Create an OMX file (will overwrite existing file!)
@@ -28,22 +29,31 @@ Prerequisites: You'll need Python 2.6+, PyTables, and NumPy.  On Windows the eas
    # Write to the file.
 
    myfile['m1'] = ones
+
    myfile['m2'] = twos
+
    myfile['m3'] = ones + twos           # numpy array math is fast
+
    myfile.close()
 
    # Open an OMX file for reading only
 
    myfile = omx.openFile('myfile.omx')
+
    print myfile.shape()                 # (100,100)
+
    len(myfile)                          # 3
+
    myfile.listMatrices()                # ['m1','m2',',m3']
 
    # Work with data. Pass a string to select matrix by name:
 
    m1 = myfile['m1']
+
    m2 = myfile['m2']
+
    m3 = myfile['m3']
+
    # halves = m1 * 0.5  # CRASH!  Don't modify an OMX object directly.
    
    # Create a new numpy array, and then edit it.
