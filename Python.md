@@ -17,38 +17,44 @@ Prerequisites: You'll need Python 2.6+, PyTables, and NumPy.  On Windows the eas
 `  import omx,numpy
 
    # Create some data
+
    ones = numpy.ones((100,100))
    twos = 2.0*ones
 
    # Create an OMX file (will overwrite existing file!)
+
    myfile = omx.openFile('myfile.omx','w')   # use 'a' to append/edit an existing file
 
    # Write to the file.
+
    myfile['m1'] = ones
    myfile['m2'] = twos
    myfile['m3'] = ones + twos           # numpy array math is fast
    myfile.close()
 
-
    # Open an OMX file for reading only
+
    myfile = omx.openFile('myfile.omx')
    print myfile.shape()                 # (100,100)
    len(myfile)                          # 3
    myfile.listMatrices()                # ['m1','m2',',m3']
 
    # Work with data. Pass a string to select matrix by name:
+
    m1 = myfile['m1']
    m2 = myfile['m2']
    m3 = myfile['m3']
    # halves = m1 * 0.5  # CRASH!  Don't modify an OMX object directly.
    
    # Create a new numpy array, and then edit it.
+
    halves = numpy.array(m1) * 0.5
    first_row = m2[0]
    first_row[:] = 0.5 * first_row[:]
    my_very_special_zone_value = m2[10][25]
 
    # Use attributes to find matrices
+
    myfile.close()                           # was opened read-only, so let's reopen.
    myfile = omx.openFile('myfile.omx','a')  # append mode: read/write existing file
    
@@ -63,12 +69,14 @@ Prerequisites: You'll need Python 2.6+, PyTables, and NumPy.  On Windows the eas
    myfile.listAllAttributes()                    # ['am','hwy','md','trn']
 
    # Use a DICT to select matrices via attributes:
+
    all_am_trips = myfile[ ('timeperiod':'am') ]                    # [m1,m3]
    all_hwy_trips = myfile[ ('mode':'hwy') ]                        # [m1]
    all_am_trn_trips = myfile[ ('mode':'trn','timeperiod':'am') ]   # [m3]
    print numpy.sum(all_am_trips)
 
    # Create a mapping to use TAZ numbers instead of matrix offsets
+
    # (any mapping would work, such as a mapping with large gaps between zone
    #  numbers. For this simple case we'll just assume TAZ numbers are 1-100.)
 
