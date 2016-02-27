@@ -8,17 +8,17 @@ The Python OMX API borrows heavily from PyTables. An OMX file extends the equiva
 
 Use pip to get the latest package (called OpenMatrix) from the [Python Package Index](https://pypi.python.org/pypi)
 
-pip install openmatrix
+  pip install openmatrix
 
 This command will fetch openmatrix from the PyPi repository and download/install it for you.
 
 The package name "omx" was already taken on pip for a lame xml library that no one uses. Thus our little project goes by "openmatrix" on pip instead of "omx".  This means your import statements need to change.  Any occurrence in your code of:
 
-   import omx
+  import omx
 
 must be changed to:
 
-   import openmatrix as omx
+  import openmatrix as omx
 
 # Binaries
 
