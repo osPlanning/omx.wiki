@@ -2,8 +2,6 @@
 
 About
 * [[Specification]]
-* Background
-*  [[Case Studies]]
 * [[Team]]
 
 APIs
@@ -14,7 +12,7 @@ APIs
 * [[Ruby]]
 * [[C-Plus-Plus]]
 
-Commercial Packages
+Commercial Support
 * [[EMME]]
 * [[VISUM]]
 * [[TransCAD]]
@@ -24,3 +22,12 @@ Utilities
 * [[OMX Viewer]]
 * [[Cube OMX Converter]]
 * [[Example Files]]
+
+Background
+* [[Case Studies]]
+* [[Data Structure 0.2]]
+* [[Existing Solutions]]
+* [[Open matrix requirements]]
+* [[Overview of the Specification]]
+* [[Use Cases]]
+* [[What's A Matrix?]]
