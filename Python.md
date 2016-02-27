@@ -12,9 +12,9 @@ Prerequisites: You'll need Python 2.6+, PyTables, and NumPy.  On Windows the eas
 
 # Quick-Start Sample Code
 
-`import omx,numpy
+`  import omx,numpy
 
-# Create some data
+   # Create some data
 
 ones = numpy.ones((100,100))
 twos = 2.0*ones
