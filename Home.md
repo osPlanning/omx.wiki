@@ -10,7 +10,7 @@ Our hope is that existing model systems can be retrofitted to use OMX files inst
 
 # Getting Started
 
-There are a couple ways to get started with OMX.  One way is to download the [example OMX file] (https://github.com/osPlanning/omx/blob/dev/samples/example.omx) and the [OMX viewer] (https://github.com/osPlanning/omx/wiki/OMX-Viewer).  Another is to download the [sample Python code] (https://github.com/osPlanning/omx/blob/dev/samples/python-omx-sample.py) or the [sample R code](https://github.com/osPlanning/omx/blob/dev/api/r/test_omx.r).  There is also Java and C# code to download if you want.  A third way is to export an OMX matrix from EMME, VISUM, or TransCAD, as noted in the wiki.
+There are a few ways to get started with OMX.  One way is to download the [example OMX file] (https://github.com/osPlanning/omx/blob/dev/samples/example.omx) and the [OMX viewer] (https://github.com/osPlanning/omx/wiki/OMX-Viewer).  Another is to download the [sample Python code] (https://github.com/osPlanning/omx/blob/dev/samples/python-omx-sample.py) or the [sample R code](https://github.com/osPlanning/omx/blob/dev/api/r/test_omx.r).  There is also Java and C# code to download if you want.  A third way is to export an OMX matrix from EMME, VISUM, or TransCAD, as noted in the wiki.
 
 # News
 
