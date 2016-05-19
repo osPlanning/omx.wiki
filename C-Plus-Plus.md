@@ -6,7 +6,7 @@ OMXMatrix *omxMfs;
 double omxDataBuffer[MAXZONES + 1]; //OMX is doubles
 char* omxMfsFileName = "mfs.omx";
 
-/* create omx file */
+/* open omx file as read/write */
 omxMfs = new OMXMatrix();
 if (isOMX(omxMfsFileName)) {
    omxMfs->openFile(omxMfsFileName);
