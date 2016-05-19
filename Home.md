@@ -10,9 +10,11 @@ Our hope is that existing model systems can be retrofitted to use OMX files inst
 
 # Getting Started
 
-There are a few ways to get started with OMX.  One way is to download the [example OMX file] (https://github.com/osPlanning/omx/blob/dev/samples/example.omx) and the [OMX viewer] (https://github.com/osPlanning/omx/wiki/OMX-Viewer).  Another is to download the [sample Python code] (https://github.com/osPlanning/omx/blob/dev/samples/python-omx-sample.py) or the [sample R code](https://github.com/osPlanning/omx/blob/dev/api/r/test_omx.r).  There is also Java and C# code to download if you want.  A third way is to export an OMX matrix from EMME, VISUM, or TransCAD, as noted in the wiki.
+There are a few ways to get started with OMX.  One way is to download the [example OMX file] (https://github.com/osPlanning/omx/blob/dev/samples/example.omx) and the [OMX viewer] (https://github.com/osPlanning/omx/wiki/OMX-Viewer).  Another is to download the [sample Python code] (https://github.com/osPlanning/omx/blob/dev/samples/python-omx-sample.py) or the [sample R code](https://github.com/osPlanning/omx/blob/dev/api/r/test_omx.r).  There is also Java, C#, and C++ code to download.  A third way is to export an OMX matrix from EMME, VISUM, or TransCAD, as noted in the wiki.
 
 # News
+
+05/19/16 - Added C++ classes for some basic OMX I/O.
 
 02/27/16 - This GitHub project and Wiki is now the single home of all things OMX.  This means https://sites.google.com/site/openmodeldata/ and the google group (https://groups.google.com/forum/?fromgroups#!forum/openmodeldata-discuss) are no longer being maintained.
 
