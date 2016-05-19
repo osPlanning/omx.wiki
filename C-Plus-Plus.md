@@ -1,5 +1,6 @@
 Basic C++ class to read and write OMX matrices
 
+```
 /* declarations */
 OMXMatrix *omxMfs;
 double omxDataBuffer[MAXZONES + 1]; //OMX is doubles
@@ -17,3 +18,4 @@ if (isOMX(omxMfsFileName)) {
 int zones = omxMfs->getRows();
 omxMfs->getRow("mf1", 1, &omxDataBuffer);
 omxMfs->writeRow("mf1", 1, omxDataBuffer);
+```
