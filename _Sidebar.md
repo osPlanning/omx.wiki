@@ -29,4 +29,3 @@ Background
 * [[Existing Solutions]]
 * [[Open matrix requirements]]
 * [[Use Cases]]
-* [[What's A Matrix?]]
