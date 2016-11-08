@@ -9,7 +9,6 @@
 *     John Abraham, HBA Specto
 *     Peter Schmiedeskamp, University of Washington
 *     Suzanne Childress, Puget Sound Regional Council
-*     Xuesong Zhou, Arizona State University
 *     Andrew Rohne, OKI Regional Council of Government
 *     INRO
 *     PTV
