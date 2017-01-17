@@ -1,6 +1,6 @@
 # Code
 
-The latest API is [here](https://github.com/osPlanning/omx/tree/dev/api/r).  
+The latest API is [here](https://github.com/osPlanning/omx/tree/dev/api/r).  Also check out the [omxr] (https://github.com/gregmacfarlane/omxr) package.  
 
 # Required libraries
 
