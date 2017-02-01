@@ -1,5 +1,5 @@
 TransCAD 7 reads and writes OMX.  You can open or save OMX matrices using the dialogs
-or GISDK.  Here is a macro to save matrices to OMX.  
+or GISDK.  Here is a macro to save a matrix file to OMX.  
 
 ```
 Macro "ExportMatrix" (Args)
