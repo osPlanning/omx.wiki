@@ -1,1 +1,16 @@
-Native support for OMX is in version 7.  This includes GISDK read and write as well.  
+TransCAD 7 reads and writes OMX.  You can open or save OMX matrices using the dialogs
+or GISDK.  Here is a macro to save matrices to OMX.  
+
+```
+Macro "ExportMatrix" (Args)
+
+    m = OpenMatrix("E:\\autoAirportTrips_AM.mtx", )
+    mc = CreateMatrixCurrency(m,"SOV_GP_AM",,,)
+    CopyMatrix(mc, {
+        {"File Name", "E:\\autoAirportTrips_AM.omx"},
+        {"OMX", "True"}
+      } 
+    )
+
+EndMacro
+```
