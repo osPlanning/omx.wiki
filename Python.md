@@ -1,137 +1,121 @@
 # Python API User's Guide
 
-The latest API is [here](https://github.com/osPlanning/omx/tree/dev/api/python)
+The Python OMX API borrows heavily from PyTables. An OMX file extends the equivalent PyTables File object, so anything you can do in PyTables you can do with OMX as well. This API attempts to be very Pythonic, including dictionary-style lookup of matrix names.
 
-The Python OMX API borrows heavily from PyTables. An OMX file extends the equivalent PyTables File object, so anything you can do in PyTables you can do with OMX as well.  This API also attempts to be even more Pythonic, including dictionary-style lookup of matrix names.
+* [Pre-requisites](#pre-requisites)
+* [Installation](#installation)
+* [Quick Start Code](#quick-start-sample-code)
+* [Usage Notes](#usage-notes)
+* [API Reference](#api-reference)
+
+# Pre-requisites
+
+Python 2.6+, PyTables 3.1+, and NumPy. Python 3 is now supported too. 
+
+On Windows, the easiest way to get these is from [Anaconda](https://www.continuum.io/downloads#windows) or from Chris Gohlke's python binaries [page](http://www.lfd.uci.edu/~gohlke/pythonlibs/).  On Linux, your distribution already has these available. 
 
 #Installation
 
-Use pip to get the latest package (called OpenMatrix) from the [Python Package Index](https://pypi.python.org/pypi)
+The easiest way to get OMX on Python is to use pip. Get the latest package (called OpenMatrix) from the [Python Package Index](https://pypi.python.org/pypi)
 
-  pip install openmatrix
+  `pip install openmatrix`
 
-This command will fetch openmatrix from the PyPi repository and download/install it for you.
-
-The package name "omx" was already taken on pip for a lame xml library that no one uses. Thus our little project goes by "openmatrix" on pip instead of "omx".  This means your import statements need to change.  Any occurrence in your code of:
-
-  `import omx`
-
-must be changed to:
+This command will fetch openmatrix from the PyPi repository and download/install it for you. The package name "omx" was already taken on pip for a lame xml library that no one uses. Thus our little project goes by "openmatrix" on pip instead of "omx". This means your import statements should look like, 
 
   `import openmatrix as omx`
 
-# Binaries
+and NOT:
 
-Prerequisites: You'll need Python 2.6+, PyTables, and NumPy.  On Windows the easiest way to get these is from Chris Gohlke's python binaries [page](http://www.lfd.uci.edu/~gohlke/pythonlibs/).  Or on Linux, your distribution already has these available. 
+  `import omx`
 
 # Quick-Start Sample Code
 
-`  import omx,numpy
+```python
+from __future__ import print_function
+import openmatrix as omx
+import numpy as np
 
-   # Create some data
+# Create some data
+ones = np.ones((100,100))
+twos = 2.0*ones
 
-   ones = numpy.ones((100,100))
+# Create an OMX file (will overwrite existing file!)
+print('Creating myfile.omx')
+myfile = omx.open_file('myfile.omx','w')   # use 'a' to append/edit an existing file
 
-   twos = 2.0*ones
+# Write to the file.
+myfile['m1'] = ones
+myfile['m2'] = twos
+myfile['m3'] = ones + twos           # numpy array math is fast
+myfile.close()
 
-   # Create an OMX file (will overwrite existing file!)
+# Open an OMX file for reading only
+print('Reading myfile.omx')
+myfile = omx.open_file('myfile.omx')
 
-   myfile = omx.openFile('myfile.omx','w')   # use 'a' to append/edit an existing file
+print ('Shape:', myfile.shape())                 # (100,100)
+print ('Number of tables:', len(myfile))         # 3
+print ('Table names:', myfile.list_matrices())   # ['m1','m2',',m3']
 
-   # Write to the file.
+# Work with data. Pass a string to select matrix by name:
+# -------------------------------------------------------
+m1 = myfile['m1']
+m2 = myfile['m2']
+m3 = myfile['m3']
 
-   myfile['m1'] = ones
+# halves = m1 * 0.5  # CRASH!  Don't modify an OMX object directly.
+#                    # Create a new numpy array, and then edit it.
+halves = np.array(m1) * 0.5
 
-   myfile['m2'] = twos
+first_row = m2[0]
+first_row[:] = 0.5 * first_row[:]
 
-   myfile['m3'] = ones + twos           # numpy array math is fast
+my_very_special_zone_value = m2[10][25]
 
-   myfile.close()
+# FANCY: Use attributes to find matrices
+# --------------------------------------
+myfile.close()                            # was opened read-only, so let's reopen.
+myfile = omx.open_file('myfile.omx','a')  # append mode: read/write existing file
 
-   # Open an OMX file for reading only
+myfile['m1'].attrs.timeperiod = 'am'
+myfile['m1'].attrs.mode = 'hwy'
 
-   myfile = omx.openFile('myfile.omx')
+myfile['m2'].attrs.timeperiod = 'md'
 
-   print myfile.shape()                 # (100,100)
+myfile['m3'].attrs.timeperiod = 'am'
+myfile['m3'].attrs.mode = 'trn'
 
-   len(myfile)                          # 3
+print('attributes:', myfile.list_all_attributes())       # ['mode','timeperiod']
 
-   myfile.listMatrices()                # ['m1','m2',',m3']
+# Use a DICT to select matrices via attributes:
 
-   # Work with data. Pass a string to select matrix by name:
+all_am_trips = myfile[ {'timeperiod':'am'} ]                    # [m1,m3]
+all_hwy_trips = myfile[ {'mode':'hwy'} ]                        # [m1]
+all_am_trn_trips = myfile[ {'mode':'trn','timeperiod':'am'} ]   # [m3]
 
-   m1 = myfile['m1']
+print('sum of some tables:', np.sum(all_am_trips))
 
-   m2 = myfile['m2']
+# SUPER FANCY: Create a mapping to use TAZ numbers instead of matrix offsets
+# --------------------------------------------------------------------------
+# (any mapping would work, such as a mapping with large gaps between zone
+#  numbers. For this simple case we'll just assume TAZ numbers are 1-100.)
 
-   m3 = myfile['m3']
+taz_equivs = np.arange(1,101)                  # 1-100 inclusive
 
-   # halves = m1 * 0.5  # CRASH!  Don't modify an OMX object directly.
-   
-   # Create a new numpy array, and then edit it.
+myfile.create_mapping('taz', taz_equivs)
+print('mappings:', myfile.list_mappings())                 # ['taz']
 
-   halves = numpy.array(m1) * 0.5
+tazs = myfile.mapping('taz')          # Returns a dict:  {1:0, 2:1, 3:2, ..., 100:99}
+m3 = myfile['m3']
+print('cell value:', m3[tazs[100]][tazs[100]])      # 3.0  (taz (100,100) is cell [99][99])
 
-   first_row = m2[0]
+myfile.close()
+```
 
-   first_row[:] = 0.5 * first_row[:]
+# Usage Notes
 
-   my_very_special_zone_value = m2[10][25]
-
-   # Use attributes to find matrices
-
-   myfile.close()                           # was opened read-only, so let's reopen.
-
-   myfile = omx.openFile('myfile.omx','a')  # append mode: read/write existing file
-
-   myfile['m1'].attrs.timeperiod = 'am'
-
-   myfile['m1'].attrs.mode = 'hwy'
-   
-   myfile['m2'].attrs.timeperiod = 'md'
-   
-   myfile['m3'].attrs.timeperiod = 'am'
-
-   myfile['m3'].attrs.mode = 'trn'
-
-   myfile.listAllAttributes()                    # ['am','hwy','md','trn']
-
-   # Use a DICT to select matrices via attributes:
-
-   all_am_trips = myfile[ ('timeperiod':'am') ]                    # [m1,m3]
-
-   all_hwy_trips = myfile[ ('mode':'hwy') ]                        # [m1]
-
-   all_am_trn_trips = myfile[ ('mode':'trn','timeperiod':'am') ]   # [m3]
-
-   print numpy.sum(all_am_trips)
-
-   # Create a mapping to use TAZ numbers instead of matrix offsets
-
-   # (any mapping would work, such as a mapping with large gaps between zone
-   #  numbers. For this simple case we'll just assume TAZ numbers are 1-100.)
-
-   taz_equivs = range(1,101)                  # 1-100 inclusive
-   
-   myfile.createMapping('taz', taz_equivs)
-
-   myfile.listMappings()                 # ['taz']
-
-   tazs = myfile.mapping('taz')          # Returns a dict:  {1:0, 2:1, 3:2, ..., 100:99}
-
-   m3 = myfile['m3']
-
-   print m3[tazs[100]][tazs[100]]      # 3.0  (taz (100,100) is cell [99][99])
-   
-   myfile.close()
-`
-# API
-
-### Global Properties and Functions
-
-omx.__version__
-
-    OMX module version string.  Currently '0.1'.
+### File Objects
+OMX File objects extend Pytables.File, so all Pytables functions work normally. We've also added some useful stuff to make things even easier.
 
 omx.openFile(filename, mode='r', shape=None, filters=tables.Filters(complib='zlib',complevel=1))
 
@@ -155,8 +139,34 @@ omx.openFile(filename, mode='r', shape=None, filters=tables.Filters(complib='zli
     @returns omx.File object
     @throws NoSuchFileError if in read mode 'r' and file doesn't exist
 
+### Writing Data
+Writing data to an OMX file is simple: just call createMatrix() for each dataset. You must provide a name, and you must provide either an existing numpy (or python) array, or a shape and an "atom". You can optionally provide a descriptive title, a list of tags, and other implementation minutiae.
+
+You may also use python dictionary nomenclature: file['name'] = mynumpyobject will call createMatrix() for you and populate it with the specified array. 
+
+### Lookups and Tags
+You can access matrix objects by name, using dictionary lookup e.g. myfile['hwydist'] ; or using PyTables path notation, e.g. myfile.root.hwydist. 
+
+If you create tags for your objects, you can also look up matrices by those tags. You can assign tags to any matrix using the 'tags' property attribute.  Tags are a list of strings, e.g. ['skims','am','hwy'].  To retrieve the list of matrices that matches a given set of tags, pass in a tuple of tags when using dictionary-style lookups:
+
+    list_all_hwy_skims = mybigfile[ ('skims','hwy') ]
+
+This will always return a list (which can be empty). A matrix will only be included in the returned list if ALL tags specified match exactly. Tags are case-sensitive.
+
+# API Reference
+
+### Global Properties and Functions
+
+omx.__version__
+
+    OMX module version string.  Currently '0.3.3' as of this writing. This is the Python API version.
+
+omx.__omx_version__
+
+    OMX file format version. Currently '0.2'. This is the OMX file format specification that omx-python adheres to.
+
+
 ### File Objects
-OMX File objects extend Pytables.File, so all Pytables functions work normally. We've also added some useful stuff to make things even easier!
 
 version()
 
@@ -168,10 +178,6 @@ shape()
 
     @returns Tuple defining the shape of all datasets in this file. All datasets in a single OMX file must have the same shape.
 
-### Writing Data
-Writing data to an OMX file is simple: just call createMatrix() for each dataset. You must provide a name, and you must provide either an existing numpy (or python) array, or a shape and an "atom". You can optionally provide a descriptive title, a list of tags, and other implementation minutiae.
-
-You may also use python dictionary nomenclature: file['name'] = mynumpyobject will call createMatrix() for you and populate it with the specified array. 
 
 createMatrix(name, obj=None, title=None, tags=None, atom=None, shape=None, filters=None)
 
@@ -195,14 +201,6 @@ close()
 
     Close an open OMX file
 
-### Lookups and Tags
-You can access matrix objects by name, using dictionary lookup e.g. myfile['hwydist'] ; or using PyTables path notation, e.g. myfile.root.hwydist. 
-
-If you create tags for your objects, you can also look up matrices by those tags. You can assign tags to any matrix using the 'tags' property attribute.  Tags are a list of strings, e.g. ['skims','am','hwy'].  To retrieve the list of matrices that matches a given set of tags, pass in a tuple of tags when using dictionary-style lookups:
-
-    list_all_hwy_skims = mybigfile[ ('skims','hwy') ]
-
-This will always return a list (which can be empty). A matrix will only be included in the returned list if ALL tags specified match exactly. Tags are case-sensitive.
 
 listMatrices()
 
@@ -265,4 +263,4 @@ Every Matrix has its own dictionary of key/value pair attributes (properties) wh
 
 ###Exceptions
 * LookupError
-* ShapeError`
+* ShapeError
