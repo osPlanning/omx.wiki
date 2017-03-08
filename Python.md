@@ -172,10 +172,8 @@ This will always return a list (which can be empty). A matrix will only be inclu
 
 A mapping allows rows and columns to be accessed using an integer value other than a zero-based offset. For instance zone numbers often start at "1" not "0", and there can be significant gaps between zone numbers; they're rarely fully sequential. An OMX file can contain multiple mappings.
 
-    Use the dictionary from mapping() to translate from an key value to a matrix lookup offset; 
-        e.g. taznumber[1] -> matrix[0].
-    Use the list from mapentries() to translate the other way; i.e. from an offset to an index value, 
-        e.g. matrix[0] -> 1.  (Where 1 is the TAZ number).
+* Use the dictionary from mapping() to translate from an key value to a matrix lookup offset, e.g. `taznumber[1] -> matrix[0]`
+* Use the list from mapentries() to translate the other way; i.e. from an offset to an index value, e.g. `matrix[0] -> 1` (where 1 is the TAZ number).
 
 
 # API Reference
