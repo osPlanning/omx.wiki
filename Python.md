@@ -123,7 +123,11 @@ OMX File objects extend Pytables.File, so all Pytables functions work normally. 
 Writing data to an OMX file is simple: You must provide a name, and you must provide either an existing numpy (or python) array, or a shape and an "atom". You can optionally provide a descriptive title, a list of tags, and other implementation minutiae.
 
 The easiest way to do all that is to use python dictionary nomenclature: 
-`myfile['matrixname'] = mynumpyobject`
+
+```python
+myfile['matrixname'] = mynumpyobject
+```
+
 will call createMatrix() for you and populate it with the specified array. 
 
 ### Accessing Data
@@ -158,7 +162,9 @@ print mymatrix.attrs['myfield']
 
 If you create tags for your objects, you can also look up matrices by those tags. You can assign tags to any matrix using the 'tags' property attribute.  Tags are a list of strings, e.g. ['skims','am','hwy'].  To retrieve the list of matrices that matches a given set of tags, pass in a tuple of tags when using dictionary-style lookups:
 
-    list_all_hwy_skims = mybigfile[ ('skims','hwy') ]
+```python
+list_all_hwy_skims = mybigfile[ ('skims','hwy') ]
+```
 
 This will always return a list (which can be empty). A matrix will only be included in the returned list if ALL tags specified match exactly. Tags are case-sensitive.
 
