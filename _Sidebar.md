@@ -6,7 +6,7 @@ About
 
 APIs
 * [[CSharp]]
-* [[Python]]
+* [Python](https://github.com/osPlanning/omx-python/wiki)
 * [[R]]
 * [[Java]]
 * [[Ruby]]
