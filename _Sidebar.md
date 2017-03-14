@@ -5,12 +5,12 @@ About
 * [[Team]]
 
 APIs
+* [[C-Plus-Plus]]
 * [[CSharp]]
+* [[Java]]
 * [Python](https://github.com/osPlanning/omx-python/wiki)
 * [[R]]
-* [[Java]]
 * [[Ruby]]
-* [[C-Plus-Plus]]
 
 Commercial Support
 * [[EMME]]
