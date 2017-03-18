@@ -17,7 +17,7 @@ There are a few ways to get started with OMX:
 
 # News
 
-03/18/17 Moves 
+03/18/17 Split APIs into separate repos [#24](https://github.com/osPlanning/omx/issues/24)
 
 02/01/17 Added [GISDK macro](https://github.com/osPlanning/omx/wiki/TransCAD) for exporting OMX matrices from TransCAD and [Cube script](https://github.com/osPlanning/omx/wiki/Cube) for exporting OMX matrices from the next release of Cube.
 
