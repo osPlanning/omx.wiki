@@ -1,10 +1,10 @@
 [[Home]]
 
-About
+### About
 * [[Specification]]
 * [[Team]]
 
-APIs
+### APIs
 * [[C-Plus-Plus]]
 * [[CSharp]]
 * [[Java]]
@@ -12,18 +12,18 @@ APIs
 * [[R]]
 * [[Ruby]]
 
-Commercial Support
+### Commercial Support
 * [[EMME]]
 * [[VISUM]]
 * [[TransCAD]]
 * [[Cube]]
 
-Utilities
+### Utilities
 * [[OMX Viewer]]
 * [[Cube OMX Converter]]
 * [[Example Files]]
 
-Background
+### Background
 * [[Case Studies]]
 * [[Data Structure 0.2]]
 * [[Existing Solutions]]
