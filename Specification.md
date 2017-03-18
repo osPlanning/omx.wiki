@@ -4,7 +4,7 @@ An OMX matrix file is a structured collection of two-dimensional array objects a
 
 Direct manipulation of an OMX file through standard HDF5 tools is feasible, but using one of the APIs to construct and manipulate an OMX file is recommended because the OMX format requires that certain elements have consistent values and the API will enforce that consistency whereas a "generic" HDF5 interface will not.  New APIs can be constructed using any HDF5-compliant toolset, provided the resulting file conforms to the layout and data-consistency requirements presented here.
 
-#OMX Statement of Purpose Matrix
+# OMX Statement of Purpose Matrix
 
 * For Anyone managing transportation data with a matrix structure
 * Who Wants a portable and open format for storing and exchanging that data
