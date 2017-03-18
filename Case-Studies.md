@@ -1,6 +1,6 @@
 # Freight Analysis Framework
 
-The file [FAF Case Study.odt](https://raw.githubusercontent.com/wiki/osPlanning/omx/files/FAF Case Study.odt) contains a brief overview of the data structure of the Freight Analysis Framework (FAF3) Version 3 database.  FAF3 contains information on freight flows between states, metropolitan areas and (where relevant) foreign regions.  It's not stored as a matrix, but can be readily transformed into one.  The additional FAF case study files are:
+The file [FAF Case Study.odt](https://raw.githubusercontent.com/wiki/osPlanning/omx/files/FAF%20Case%20Study.odt) contains a brief overview of the data structure of the Freight Analysis Framework (FAF3) Version 3 database.  FAF3 contains information on freight flows between states, metropolitan areas and (where relevant) foreign regions.  It's not stored as a matrix, but can be readily transformed into one.  The additional FAF case study files are:
 * [FafZones.csv](https://raw.githubusercontent.com/wiki/osPlanning/omx/files/FafZones.csv)
 * [faf3_omx.r](https://raw.githubusercontent.com/wiki/osPlanning/omx/files/faf3_omx.r)
 * [ca_to_wa_rail_tons.csv](https://raw.githubusercontent.com/wiki/osPlanning/omx/files/ca_to_wa_rail_tons.csv)
