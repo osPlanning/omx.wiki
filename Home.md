@@ -21,7 +21,7 @@ There are a few ways to get started with OMX:
 
 02/01/17 Added [GISDK macro](https://github.com/osPlanning/omx/wiki/TransCAD) for exporting OMX matrices from TransCAD and [Cube script](https://github.com/osPlanning/omx/wiki/Cube) for exporting OMX matrices from the next release of Cube.
 
-05/19/16 - Added C++ classes for some basic OMX I/O.
+05/19/16 - Added [C++ classes](https://github.com/osPlanning/omx-cpp) for some basic OMX I/O.
 
 02/27/16 - This GitHub project and Wiki is now the single home of all things OMX.  This means the [previous site](https://sites.google.com/site/openmodeldata) and the [google group](https://groups.google.com/forum/?fromgroups#!forum/openmodeldata-discuss) are no longer maintained.
 
