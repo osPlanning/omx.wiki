@@ -25,7 +25,7 @@ There are a few ways to get started with OMX:
 
 02/27/16 - This GitHub project and Wiki is now the single home of all things OMX.  This means the [previous site](https://sites.google.com/site/openmodeldata) and the [google group](https://groups.google.com/forum/?fromgroups#!forum/openmodeldata-discuss) are no longer maintained.
 
-10/22/15 - Andrew Rohne created a [Ruby API](https://github.com/osPlanning/omx/wiki/Ruby) and a 64bit Cube to OMX converter.
+10/22/15 - Andrew Rohne created a [Ruby API](https://github.com/okiandrew/OpenMatriX) and a 64bit Cube to OMX converter.
 
 05/28/2015 - TRB Planning Apps meetup had about 15 people, which was not bad given our time slot.  We discussed progress on OMX.  TransCAD has native support for OMX in version 7 and Cube has started looking into supporting the format as well.  OMX is now being used in a few new models too, with Cube, VISUM, R, and Java. 
 
