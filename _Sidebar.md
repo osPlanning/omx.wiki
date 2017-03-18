@@ -6,7 +6,7 @@
 
 ### APIs
 * [[C-Plus-Plus|https://github.com/osPlanning/omx-cpp]]
-* [[CSharp]]
+* [[CSharp|https://github.com/osPlanning/omx-csharp]]
 * [[Java]]
 * [Python](https://github.com/osPlanning/omx-python/wiki)
 * [[R]]
