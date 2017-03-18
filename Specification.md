@@ -35,7 +35,7 @@ The root node of an OMX matrix should include the following standard attributes:
 # /data folder - Matrix data tables
 Every two-dimensional matrix (table) in an OMX file resides as a leaf node in the /data folder. No subfolders are allowed.  The tables are stored as two-dimensional HDF5 datasets in row-major order.  The data needs to be written to the file in row chunks or else the I/O will be quite slow.  The data types across matrix tables may be different as noted below in HDF5 Attributes.
 
-##Each OMX table:
+## Each OMX table:
 * Is stored under a unique Name.  The Name is required.  The name is used to retrieve a specific matrix data table. With the root node and the name established, the matrix can be identified by its full path, e.g. "/data/m1".  Most OMX APIs will allow you to leave out the "/data" portion of the path as it is the same in all OMX files.
 
 * May have a descriptive title attribute (a string of any length).  This attribute is optional but recommended.  A conforming API for an OMX file will be able to parse and store the Title attribute.
