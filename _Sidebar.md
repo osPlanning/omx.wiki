@@ -8,7 +8,7 @@
 * [[C-Plus-Plus|https://github.com/osPlanning/omx-cpp]]
 * [[CSharp|https://github.com/osPlanning/omx-csharp]]
 * [[Java|https://github.com/osPlanning/omx-java]]
-* [Python](https://github.com/osPlanning/omx-python/wiki)
+* [[Python|https://github.com/osPlanning/omx-python]]
 * [[R|https://github.com/osPlanning/omx-r]]
 * [[Ruby|https://github.com/okiandrew/OpenMatriX]]
 
