@@ -10,7 +10,7 @@
 * [[Java|https://github.com/osPlanning/omx-java]]
 * [Python](https://github.com/osPlanning/omx-python/wiki)
 * [[R]]
-* [[Ruby]]
+* [[Ruby|https://github.com/okiandrew/OpenMatriX]]
 
 ### Commercial Support
 * [[EMME]]
