@@ -50,7 +50,7 @@ The aforementioned three conditions for using the API have created a number of f
 
 One alternate solution which has been used in the past is to have TransCAD write its matrices out in a "fixed-format binary" format. This format only holds information for a single matrix, does not provide easy random-access, and is not compressed; however, unlike the proprietary format, it is well documented. The issue with using it is that it is slow, unwieldy, harder to read back in to TransCAD, and takes up much more disk space (of increasing concern as models, with increasingly large zonal systems, are using larger numbers of input/output matrices).
 
-#JEMnR Travel Demand Model
+# JEMnR Travel Demand Model
 
 JEMnR (Jointly Estimated Model in R) is model platform that ODOT uses for metropolitan area models. It is a 4-step model which uses a destination choice model for trip distribution. The model was estimated by Metro. ODOT (Ben Stabler) implemented the model in R. The model uses binary R objects for storing matrices.
 
