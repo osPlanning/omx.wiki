@@ -9,7 +9,7 @@
 * [[CSharp|https://github.com/osPlanning/omx-csharp]]
 * [[Java|https://github.com/osPlanning/omx-java]]
 * [Python](https://github.com/osPlanning/omx-python/wiki)
-* [[R]]
+* [[R|https://github.com/osPlanning/omx-r]]
 * [[Ruby|https://github.com/okiandrew/OpenMatriX]]
 
 ### Commercial Support
