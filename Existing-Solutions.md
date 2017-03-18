@@ -72,7 +72,7 @@ To represent a matrix as text, the matrix dimensions and cells (and possibly oth
 
 ## Spreadsheet-like formats (e.g. CSV or “Comma-Separated Values”)
 
-The most basic representation of a matrix is to construct a table of data organized as rows and columns.  The format permutations are almost endless, which makes tabular formats rather hard to deal with.  A good comprehensive introduction to issues that arise in textual data can be found in the Data Import/Export manual from the R statistical environment (here: http://cran.r-project.org/doc/manuals/r-release/R-data.html#Export-to-text-files and here: http://cran.r-project.org/doc/manuals/r-release/R-data.html#Spreadsheet_002dlike-data). The discussion below discusses known strategies for encoding such data
+The most basic representation of a matrix is to construct a table of data organized as rows and columns.  The format permutations are almost endless, which makes tabular formats rather hard to deal with.  A good comprehensive introduction to issues that arise in textual data can be found in the Data Import/Export manual from the R statistical environment ([here:](http://cran.r-project.org/doc/manuals/r-release/R-data.html#Export-to-text-files) and [here:](http://cran.r-project.org/doc/manuals/r-release/R-data.html#Spreadsheet_002dlike-data)). The discussion below discusses known strategies for encoding such data
 
 ## Implicit metadata formats
 
