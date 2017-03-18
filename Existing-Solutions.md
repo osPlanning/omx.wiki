@@ -72,7 +72,7 @@ To represent a matrix as text, the matrix dimensions and cells (and possibly oth
 
 ## Spreadsheet-like formats (e.g. CSV or “Comma-Separated Values”)
 
-The most basic representation of a matrix is to construct a table of data organized as rows and columns.  The format permutations are almost endless, which makes tabular formats rather hard to deal with.  A good comprehensive introduction to issues that arise in textual data can be found in the Data Import/Export manual from the R statistical environment ([here:](http://cran.r-project.org/doc/manuals/r-release/R-data.html#Export-to-text-files) and [here:](http://cran.r-project.org/doc/manuals/r-release/R-data.html#Spreadsheet_002dlike-data)). The discussion below discusses known strategies for encoding such data
+The most basic representation of a matrix is to construct a table of data organized as rows and columns.  The format permutations are almost endless, which makes tabular formats rather hard to deal with.  A good comprehensive introduction to issues that arise in textual data can be found in the Data Import/Export manual from the R statistical environment ([here](http://cran.r-project.org/doc/manuals/r-release/R-data.html#Export-to-text-files) and [here](http://cran.r-project.org/doc/manuals/r-release/R-data.html#Spreadsheet_002dlike-data)). The discussion below discusses known strategies for encoding such data
 
 ## Implicit metadata formats
 
@@ -113,7 +113,7 @@ Most matrices that are stored as text and used for data interchange have a docum
 
 ## TNTP Format
 
-This format is used by Hillel Bar-Gera on a set of pages he maintains for sample networks and flow data for the “Transportation Network Test Problem” (TNTP): http://www.bgu.ac.il/~bargera/tntp/.  The TNTP format is not explicitly documented, but is easy to decipher.
+This format is used by Hillel Bar-Gera on a set of pages he maintains for sample networks and flow data for the “Transportation Network Test Problem” ([TNTP](http://www.bgu.ac.il/~bargera/tntp/)).  The TNTP format is not explicitly documented, but is easy to decipher.
 
 In the TNTP format, metadata occurs at the beginning of the file and specific metadata items are enclosed in angle brackets.  The essential metadata consists of <NUMBER OF ZONES> and <TOTAL OD FLOW> (the latter being the sum of all values in the matrix).  Metadata ends with the tag <END OF METADATA>
 
@@ -127,20 +127,20 @@ The National Institute of Standards and Technology maintains what it calls the �
 
     A visual repository of test data for use in comparative studies of algorithms for numerical linear algebra, featuring nearly 500 sparse matrices from a variety of applications, as well as matrix generation tools and services.
 
-The data formats in the Matrix Market are described here: http://math.nist.gov/MatrixMarket/formats.html
+The data formats in the Matrix Market are described [here](http://math.nist.gov/MatrixMarket/formats.html).
 
 Two variants of the native Matrix Market format are provided:  the coordinate format (where row/column are specifically identified), and the array format, where all entries are provided in column-oriented format (that is each row of data corresponds to a matrix row, and values are provided for each column).  The coordinate format is more efficient for sparse matrices (where the matrix contains many empty values), and the array format is more efficient for dense matrices (where each cell has a non-empty value).  The formats include optional comments (metadata included for a human reader, as opposed to the machine that is presumed to be the reader of the data format itself), as well as structured metadata indicating how the rest of the data is formatted, how many rows and columns exist, whether the matrix is presumed symmetric  (so that only the lower triangle of data need be represented) or skew-symmetric (where the diagonal values are additionally all zero).  Other formats such as Hermitian matrices are not relevant to transportation modeling applications.
 
 Matrix Market data is typically compressed using the gzip algorithm for transmission efficiency.  Software libraries to read and write the format are available in certain popular languages (C, Fortran, Matlab, and Python).
 
-The most popular matrix market format used for the available datasets, however, is not the native one.  It is the Harwell-Boeing format (http://math.nist.gov/MatrixMarket/formats.html#hb) which is structured around the row-oriented 80-character line format that was the physical standard in the days of computer punch cards.  Software libraries are available for Fortran and Matlab.
+The most popular matrix market format used for the available datasets, however, is not the native one.  It is the [Harwell-Boeing format](http://math.nist.gov/MatrixMarket/formats.html#hb) which is structured around the row-oriented 80-character line format that was the physical standard in the days of computer punch cards.  Software libraries are available for Fortran and Matlab.
 
 ## Economic I/O Format
 
 The US Government Bureau of Economic Analysis releases economic input/output tables where the rows and columns indicate economic flows between, for example, different industrial sectors (http://www.bea.gov/itable/).  These data are distributed in Excel workbooks with multiple tables in each spreadsheet.  As with many Excel-based data distribution formats, transfer to other systems can be tricky since the spreadsheet includes row and column header information that can be difficult to parse automatically, and the multiple-worksheet format does not have an easy analog in other textual formats.
 
-While Excel is widely used and is readable by open-source tools such as LibreOffice, the format is arcane, requires special library code to read, and encourages analysis directly within the spreadsheet environment (which is highly problematic from the standpoint of code transparency, verification and validation, and reuse; see for example: http://arstechnica.com/tech-policy/2013/04/microsoft-excel-the-ruiner-of-global-economies/).
+While Excel is widely used and is readable by open-source tools such as LibreOffice, the format is arcane, requires special library code to read, and encourages analysis directly within the spreadsheet environment (which is highly problematic from the standpoint of code transparency, verification and validation, and reuse; see [for example]( http://arstechnica.com/tech-policy/2013/04/microsoft-excel-the-ruiner-of-global-economies/).
 
 ## Census Journey-to-Work Data
 
-The journey-to-work data is part of the Census Transportation Planning Products (for example, here: http://ctpp.transportation.org/Pages/3yrdas.aspx -- login required to access the data).  The format used for distribution resembles the BEA Economic I/O format, and is distributed as CSV (text) or XLS (Excel) formats.  Header information can be difficult to parse automatically (it is intended for human readers).  The format resembles the explicit row/column matrix format, with each row corresponding to a “cell” that represents the flow from one census geographic location to another.
+The journey-to-work data is part of the Census Transportation Planning Products (for example, [here](http://ctpp.transportation.org/Pages/3yrdas.aspx) -- login required to access the data).  The format used for distribution resembles the BEA Economic I/O format, and is distributed as CSV (text) or XLS (Excel) formats.  Header information can be difficult to parse automatically (it is intended for human readers).  The format resembles the explicit row/column matrix format, with each row corresponding to a “cell” that represents the flow from one census geographic location to another.
