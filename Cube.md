@@ -3,7 +3,7 @@ use the [Cube OMX Converter](https://github.com/osPlanning/omx/wiki/Cube-OMX-Con
 
 ```
 
-; Make sure copy OMXLib-x64.dll,OMXLib-x86.dll into C:\Program Files\Citilabs\CubeVoyager\
+; Make sure copy OMXLib-x64.dll to C:\Program Files\Citilabs\CubeVoyager and rename as OMXLIB.DLL
 ; Example call: "C:\Program Files\Citilabs\CubeVoyager\VOYAGER.EXE" convert_to_omx.s /start
 
 ; OMX to TPP
