@@ -1,7 +1,7 @@
-Cube 6.4.3 reads and writes OMX format.  The commands are:
+Cube 6.4.3 reads and writes OMX format.
 
 ```
-; Example call: "C:\Program Files\Citilabs\CubeVoyager\VOYAGER.EXE" convert_to_omx.s /start
+; Example: "C:\Program Files\Citilabs\CubeVoyager\VOYAGER.EXE" convert_to_omx.s /start
 
 ; OMX to TPP
 CONVERTMAT FROM="C:\example.omx" TO="C:\example.mat" FORMAT=TPP COMPRESSION=7
