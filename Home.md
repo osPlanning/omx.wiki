@@ -30,4 +30,4 @@ There are a few ways to get started with OMX:
 
 05/28/2015 - TRB Planning Apps meetup had about 15 people, which was not bad given our time slot.  We discussed progress on OMX.  TransCAD has native support for OMX in version 7 and Cube has started looking into supporting the format as well.  OMX is now being used in a few new models too, with Cube, VISUM, R, and Java. 
 
-02/10/2015 - TRB meetup went well.  We're getting closer to industry wide vendor support for OMX!  One neat idea - store centroid Xs and Ys as lookups in order to make mapping OMX data easier.  We're planning to meet again at the TRB Planning Applications conference in May.  Stay tuned.
+02/10/2015 - TRB meetup went well.  We're getting closer to industry wide vendor support for OMX.  One neat idea - store centroid Xs and Ys as lookups in order to make mapping OMX data easier.  We're planning to meet again at the TRB Planning Applications conference in May.  Stay tuned.
