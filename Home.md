@@ -16,6 +16,7 @@ There are a few ways to get started with OMX:
   - Export an OMX matrix from [EMME](EMME), [VISUM](VISUM), [TransCAD](TransCAD), or [Cube](Cube) using their built-in OMX exporter.
 
 # News
+10/11/17 All major commercial travel modeling packages now include native support for OMX!
 
 03/18/17 Split APIs into separate repos [#24](https://github.com/osPlanning/omx/issues/24)
 
