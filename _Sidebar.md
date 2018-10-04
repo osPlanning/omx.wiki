@@ -11,6 +11,7 @@
 * [[Python|https://github.com/osPlanning/omx-python]]
 * [[R|https://github.com/osPlanning/omx-r]]
 * [[Ruby|https://github.com/okiandrew/OpenMatriX]]
+* [[Freepascal|https://github.com/jpn--/omx-freepascal]]
 
 ### Commercial Support
 * [[EMME]]
