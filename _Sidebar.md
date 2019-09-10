@@ -13,11 +13,12 @@
 * [[Ruby|https://github.com/okiandrew/OpenMatriX]]
 * [[Freepascal|https://github.com/jpn--/omx-freepascal]]
 
-### Commercial Support
+### Support
 * [[EMME]]
 * [[VISUM]]
 * [[TransCAD]]
 * [[Cube]]
+* [[QGis]]
 
 ### Utilities
 * [[OMX Viewer]]
