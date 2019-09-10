@@ -18,7 +18,7 @@
 * [[VISUM]]
 * [[TransCAD]]
 * [[Cube]]
-* [[QGis]]
+* [[QGIS]]
 
 ### Utilities
 * [[OMX Viewer]]
