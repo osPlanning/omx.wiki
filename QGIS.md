@@ -1,0 +1,1 @@
+OMX can be viewed in [QGIS](https://qgis.org/en/site/).  See http://www.xl-optim.com/displaying-omx-matrix-in-qgis/.
