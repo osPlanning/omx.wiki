@@ -14,6 +14,8 @@ There are a few ways to get started with OMX:
   - Download the [example OMX file](https://github.com/osPlanning/omx/blob/master/example.omx) and the [OMX viewer](https://github.com/osPlanning/omx/wiki/OMX-Viewer).
   - Try the [Python](https://github.com/osPlanning/omx-python/wiki) or the [R](https://github.com/osPlanning/omx-r/wiki) APIs.  
   - Export an OMX matrix from [EMME](EMME), [VISUM](VISUM), [TransCAD](TransCAD), or [Cube](Cube) using their built-in OMX exporter.
+  - Experiment with the online [validator](https://colab.research.google.com/drive/1PUoNc1o-n1042F-xmTH9MEMxramvduHr)
+
 # Validator
 Validate OMX files you create using the online [validator](https://colab.research.google.com/drive/1PUoNc1o-n1042F-xmTH9MEMxramvduHr).  The OMX validator is a [Google Colab](https://colab.research.google.com/notebooks/welcome.ipynb) Python Jupyter notebook that runs in the cloud, allows you to upload files for testing, and validates your OMX file.
 
