@@ -15,9 +15,11 @@ There are a few ways to get started with OMX:
   - Try the [Python](https://github.com/osPlanning/omx-python/wiki) or the [R](https://github.com/osPlanning/omx-r/wiki) APIs.  
   - Export an OMX matrix from [EMME](EMME), [VISUM](VISUM), [TransCAD](TransCAD), or [Cube](Cube) using their built-in OMX exporter.
 # Validator
-Validate your OMX files using our online [validator](https://colab.research.google.com/drive/1PUoNc1o-n1042F-xmTH9MEMxramvduHr)
+Validate OMX files you create using the online [validator](https://colab.research.google.com/drive/1PUoNc1o-n1042F-xmTH9MEMxramvduHr).  The OMX validator is a [Google Colab](https://colab.research.google.com/notebooks/welcome.ipynb) Python Jupyter notebook that runs in the cloud, allows you to upload files for testing, and validates your OMX file.
 
 # News
+12/1/19 OMX [validator](https://colab.research.google.com/drive/1PUoNc1o-n1042F-xmTH9MEMxramvduHr) created for testing files against the standard.
+
 10/11/17 All major commercial travel modeling packages now include native support for OMX!
 
 03/18/17 Split APIs into separate repos [#24](https://github.com/osPlanning/omx/issues/24)
