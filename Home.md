@@ -17,7 +17,7 @@ There are a few ways to get started with OMX:
   - Experiment with the online [validator](https://colab.research.google.com/drive/1PUoNc1o-n1042F-xmTH9MEMxramvduHr)
 
 # Validator
-Validate OMX files you create using the online [validator](https://colab.research.google.com/drive/1PUoNc1o-n1042F-xmTH9MEMxramvduHr).  The OMX validator is a [Google Colab](https://colab.research.google.com/notebooks/welcome.ipynb) Python Jupyter notebook that runs in the cloud, allows you to upload files for testing, and validates your OMX file.
+Validate OMX files using the online [validator](https://colab.research.google.com/drive/1PUoNc1o-n1042F-xmTH9MEMxramvduHr).  The OMX validator is a [Google Colab](https://colab.research.google.com/notebooks/welcome.ipynb) Python Jupyter notebook that runs in the cloud, allows you to upload files for testing, and validates your OMX file.
 
 # News
 12/1/19 OMX [validator](https://colab.research.google.com/drive/1PUoNc1o-n1042F-xmTH9MEMxramvduHr) created for testing files against the standard.
