@@ -1,6 +1,6 @@
 # 32bit Cube Matrix Converter
 
-Cube2OMX.exe is a command-line Windows executable that converts any Citilabs Cube matrix to OMX, and vice-versa.  This tool is no longer needed since Citilabs added native support for OMX import and export.  The converter is [here](https://github.com/osPlanning/cube2omx)
+Cube2OMX.exe is a command-line Windows executable that converts any Citilabs Cube matrix to OMX, and vice-versa.  This tool is no longer needed since Citilabs added native support for OMX import and export.  The converter is [here](https://github.com/osPlanning/cube2omx).
 
 # Cube 6.4 Update / 64-bit Update
 
