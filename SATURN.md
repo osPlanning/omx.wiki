@@ -1,1 +1,1 @@
-See https://www.saturnsoftware.co.uk/ and the [manual](https://www.saturnsoftware.co.uk/saturn/manual/index.html#!Modules/32/10282saturnomximplementation.htm)
+See https://www.saturnsoftware.co.uk/ and the [manual](https://www.saturnsoftware.co.uk/saturn/manual/index.html#!Modules/32/10282saturnomximplementation.htm).  Support was added in SATURN v11.3.12W.
