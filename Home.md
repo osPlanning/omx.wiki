@@ -20,6 +20,8 @@ There are a few ways to get started with OMX:
 Validate OMX files using the online [validator](https://colab.research.google.com/drive/1PUoNc1o-n1042F-xmTH9MEMxramvduHr).  The OMX validator is a [Google Colab](https://colab.research.google.com/notebooks/welcome.ipynb) Python Jupyter notebook that runs in the cloud, allows for uploading a file for testing, and runs a series of validations on the file.
 
 # News
+03/04/20 Added [SATURN](SATURN) to the OMX site
+
 12/1/19 OMX [validator](https://colab.research.google.com/drive/1PUoNc1o-n1042F-xmTH9MEMxramvduHr) created for testing files against the standard.
 
 10/11/17 All major commercial travel modeling packages now include native support for OMX!
