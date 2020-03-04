@@ -12,7 +12,7 @@ Our hope is that existing model systems can be retrofitted to use OMX files inst
 
 There are a few ways to get started with OMX:
   - Download the [example OMX file](https://github.com/osPlanning/omx/blob/master/example.omx) and the [OMX viewer](https://github.com/osPlanning/omx/wiki/OMX-Viewer).
-  - Try the [Python](https://github.com/osPlanning/omx-python) or the [R](https://github.com/osPlanning/omx-r) (or [omxr](https://github.com/gregmacfarlane/omxr) APIs.  
+  - Try the [Python](https://github.com/osPlanning/omx-python) or the [R](https://github.com/osPlanning/omx-r) (or [omxr](https://github.com/gregmacfarlane/omxr)) APIs.  
   - Export an OMX matrix from [EMME](EMME), [VISUM](VISUM), [TransCAD](TransCAD), [Cube](Cube), or [SATURN](SATURN)
   - Experiment with the online [validator](https://colab.research.google.com/drive/1PUoNc1o-n1042F-xmTH9MEMxramvduHr)
 
