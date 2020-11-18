@@ -1,1 +1,1 @@
-Support was added in SATURN 11.5.05H release (July 2020).   See https://www.saturnsoftware.co.uk/ and the [manual](https://www.saturnsoftware.co.uk/saturn/manual).  
+Support was added in [SATURN](https://www.saturnsoftware.co.uk/) 11.5.05H release (July 2020).   See the [manual](https://www.saturnsoftware.co.uk/saturn/manual) for more information.
