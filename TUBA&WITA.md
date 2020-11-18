@@ -1,1 +1,1 @@
-Support was added to the [UK Department for Transport TUBA and WITA economic appraisal software](http://www.tagsoftware.co.uk) TUBA v1.9.14 (Aug’20) and WITA v2.1.
+From August 2020 onwards, support was added to the UK Department for Transport’s TUBA (v1.9.14) and WITA (v2.1) economic appraisal software.  See the [website](http://www.tagsoftware.co.uk) for more information.
